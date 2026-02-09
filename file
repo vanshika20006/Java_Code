@@ -1,0 +1,244 @@
+55. Write a program to demonstrate the use of super keyword to call a parent class constructor and parent class method.
+👉 Solution Code:
+class Parent {
+    Parent() {
+        System.out.println("Parent constructor called.");
+    }
+    void display() {
+        System.out.println("This is parent class method.");
+    }
+}
+class Child extends Parent {
+    Child() {
+        super();
+        System.out.println("Child constructor called.");
+    }
+    void show() {
+        super.display();
+        System.out.println("This is child class method.");
+    }
+    public static void main(String args[]) {
+        Child c = new Child();
+        c.show();
+    }
+}
+👉 Expected Output:
+Parent constructor called.
+Child constructor called.
+This is parent class method.
+This is child class method.
+ 
+56. Write a program showing single inheritance where the parent class stores student details and the child class displays them.
+👉 Solution Code:
+class Student {
+    String name;
+    int rollNo;
+    void input(String n, int r) {
+        name = n;
+        rollNo = r;
+    }
+}
+class Display extends Student {
+    void show() {
+        System.out.println("Name: " + name);
+        System.out.println("Roll No: " + rollNo);
+    }
+    public static void main(String args[]) {
+        Display d = new Display();
+        d.input("Rohan", 101);
+        d.show();
+    }
+}
+👉 Expected Output:
+Name: Rohan
+Roll No: 101
+ 
+57. Write a program where the parent class has a method display() and the child class overrides it to show different output.
+👉 Solution Code:
+class Parent {
+    void display() {
+        System.out.println("Display from Parent class.");
+    }
+}
+class Child extends Parent {
+    void display() {
+        System.out.println("Display from Child class.");
+    }
+    public static void main(String args[]) {
+        Parent obj = new Child();
+        obj.display();
+    }
+}
+👉 Expected Output:
+Display from Child class.
+ 
+58. Write a program using an abstract class Shape with an abstract method area() implemented by subclasses Circle and Rectangle.
+👉 Solution Code:
+abstract class Shape {
+    abstract void area();
+}
+class Circle extends Shape {
+    double r = 5;
+    void area() {
+        System.out.println("Area of Circle: " + (3.14 * r * r));
+    }
+}
+class Rectangle extends Shape {
+    double l = 4, b = 5;
+    void area() {
+        System.out.println("Area of Rectangle: " + (l * b));
+    }
+    public static void main(String args[]) {
+        Shape c = new Circle();
+        Shape r = new Rectangle();
+        c.area();
+        r.area();
+    }
+}
+👉 Expected Output:
+Area of Circle: 78.5
+Area of Rectangle: 20.0
+ 
+59. Write a program to define an interface Animal with a method sound() and implement it in classes Dog and Cat.
+👉 Solution Code:
+interface Animal {
+    void sound();
+}
+class Dog implements Animal {
+    public void sound() {
+        System.out.println("Dog barks");
+    }
+}
+class Cat implements Animal {
+    public void sound() {
+        System.out.println("Cat meows");
+    }
+    public static void main(String args[]) {
+        Animal d = new Dog();
+        Animal c = new Cat();
+        d.sound();
+        c.sound();
+    }
+}
+👉 Expected Output:
+Dog barks
+Cat meows
+ 
+60. Write a program to demonstrate multiple inheritance using two interfaces Printable and Showable implemented in a single class.
+👉 Solution Code:
+interface Printable {
+    void print();
+}
+interface Showable {
+    void show();
+}
+class Demo implements Printable, Showable {
+    public void print() {
+        System.out.println("Printable method implementation.");
+    }
+    public void show() {
+        System.out.println("Showable method implementation.");
+    }
+    public static void main(String args[]) {
+        Demo d = new Demo();
+        d.print();
+        d.show();
+    }
+}
+👉 Expected Output:
+Printable method implementation.
+Showable method implementation.
+ 
+61. Write a program where one interface extends another interface and is implemented by a class to demonstrate inheritance among interfaces.
+👉 Solution Code:
+interface A {
+    void aMethod();
+}
+interface B extends A {
+    void bMethod();
+}
+class Impl implements B {
+    public void aMethod() {
+        System.out.println("aMethod from interface A implemented.");
+    }
+    public void bMethod() {
+        System.out.println("bMethod from interface B implemented.");
+    }
+    public static void main(String args[]) {
+        Impl obj = new Impl();
+        obj.aMethod();
+        obj.bMethod();
+    }
+}
+👉 Expected Output:
+aMethod from interface A implemented.
+bMethod from interface B implemented.
+ 
+62. Write a program to create a user-defined package containing a class and import it into another program for execution.
+👉 Solution Code:
+// File: mypack/Greeter.java
+package mypack;
+public class Greeter {
+    public void greet() {
+        System.out.println("Hello from user-defined package!");
+    }
+}
+// File: TestPackage.java
+import mypack.Greeter;
+public class TestPackage {
+    public static void main(String args[]) {
+        Greeter g = new Greeter();
+        g.greet();
+    }
+}
+👉 Expected Output:
+Hello from user-defined package!
+ 
+63. Write a program using try-catch-finally to handle both division by zero and invalid array index exceptions.
+👉 Solution Code:
+public class ExceptionDemo {
+    public static void main(String args[]) {
+        int[] arr = {1, 2, 3};
+        try {
+            int x = 10 / 0; 
+            System.out.println(x);
+            System.out.println(arr[5]); 
+        } catch (ArithmeticException ae) {
+            System.out.println("Caught ArithmeticException: " + ae.getMessage());
+        } catch (ArrayIndexOutOfBoundsException ai) {
+            System.out.println("Caught ArrayIndexOutOfBoundsException: " + ai.getMessage());
+        } finally {
+            System.out.println("Finally block executed.");
+        }
+    }
+}
+👉 Expected Output:
+Caught ArithmeticException: / by zero
+Finally block executed.
+ 
+64. Write a program to create a user-defined exception InvalidAgeException and throw it when the age entered is less than 18.
+👉 Solution Code:
+class InvalidAgeException extends Exception {
+    InvalidAgeException(String msg) {
+        super(msg);
+    }
+}
+public class AgeCheck {
+    public static void validate(int age) throws InvalidAgeException {
+        if (age < 18) {
+            throw new InvalidAgeException("Age is less than 18. Access denied.");
+        } else {
+            System.out.println("Age is valid. Access granted.");
+        }
+    }
+    public static void main(String args[]) {
+        try {
+            validate(16);
+        } catch (InvalidAgeException e) {
+            System.out.println("Caught Exception: " + e.getMessage());
+        }
+    }
+}
+👉 Expected Output:
+Caught Exception: Age is less than 18. Access denied.
+ 
